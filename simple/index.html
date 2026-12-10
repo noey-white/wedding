@@ -74,13 +74,13 @@ img{max-width:100%}
 .cv .wr mask path{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2;stroke-dashoffset:0;animation-name:cvDraw;animation-timing-function:linear;animation-fill-mode:backwards}
 .cv .nm i{font-style:normal;color:var(--ac);font-size:14px;margin:0 4px;-webkit-text-stroke:.35px var(--ac)}
 .cv .nm{-webkit-text-stroke:.5px #2B2725}
-.cv .cv-ph{position:relative;margin:0 16px;height:342px;padding:10px 10px 56px;background:#FFFEFB;box-shadow:6px 7px 10px -3px rgba(43,39,37,.26),1px 1px 2px rgba(43,39,37,.1),inset 0 0 0 1px rgba(43,39,37,.04);animation:cvFadeIn 1s ease 1.1s backwards}
+.cv .cv-ph{position:relative;margin:0 16px;height:342px;padding:10px 10px 56px;background:#FFFEFB;box-shadow:6px 7px 10px -3px rgba(43,39,37,.26),1px 1px 2px rgba(43,39,37,.1),inset 0 0 0 1px rgba(43,39,37,.04)}
 .cv .cv-ph .pic{position:relative;width:100%;height:100%;overflow:hidden;background:#ddd}
 .cv .cv-ph .pic::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),inset 0 0 14px rgba(0,0,0,.08)}
 .cv .tp{position:absolute;width:68px;height:26px;background:rgba(229,218,198,.78);box-shadow:0 1px 1px rgba(43,39,37,.06);z-index:2;clip-path:polygon(0 4%,4% 0,2% 22%,5% 40%,1% 60%,4% 80%,0 100%,100% 100%,96% 82%,99% 62%,95% 44%,99% 24%,96% 6%,100% 0)}
 .cv .tp.l{left:-23px;top:323px;transform:rotate(39deg)}
 .cv .tp.r{right:-23px;top:-7px;transform:rotate(37deg)}
-.cv .cv-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 26%;display:block;animation:cvToColor 2.4s ease 2.8s backwards}
+.cv .cv-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 26%;display:block}
 .cv .ft{position:absolute;left:0;right:0;top:calc(50% + 282px);z-index:4;text-align:center;animation:cvUp .9s cubic-bezier(.2,.7,.2,1) 3.95s backwards}
 .cv .fr{display:inline-block;font-family:'SUIT',sans-serif;font-size:15px;font-weight:500;line-height:1.7;letter-spacing:-.01em;color:#2B2725}
 .cv .fr span{color:#8C847E;font-size:14px}
@@ -228,10 +228,10 @@ html.intro-on,html.intro-on body{overflow:hidden !important;background:#2B2725}
 #intro .paper .txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity .9s ease .35s}
 #intro .paper .t1{font-family:'Shine',cursive;font-size:22px;line-height:1.05;letter-spacing:.01em}
 #intro .paper .t1 em{font-style:normal;color:#E39AA6}
-#intro .paper .ln{width:1px;height:12px;background:#E39AA6;margin:7px 0}
+#intro .paper .ln{width:1px;height:12px;background:#E39AA6;margin:10px 0}
 #intro .paper .t2{font-family:'Shine',cursive;font-size:16px;letter-spacing:.06em}
 #intro .paper .t2 span{color:#E39AA6;font-size:12px;margin:0 4px}
-#intro .paper .t3{font-size:7px;letter-spacing:.3em;color:#8A8A86;margin-top:8px}
+#intro .paper .t3{font-size:7px;letter-spacing:.3em;color:#8A8A86;margin-top:2px}
 #intro .front{z-index:3;pointer-events:none}
 #intro .flap{position:absolute;left:0;top:0;width:230px;height:100px;z-index:4;transform-origin:50% 0;transform:scaleY(1);transition:transform .5s cubic-bezier(.45,1.25,.5,1),z-index 0s .08s;pointer-events:none}
 #intro .flap svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -846,6 +846,27 @@ const CONFIG = {
     };
     document.head.appendChild(ms);
   }
+
+  /* Cover polaroid: fade in + photo B/W -> colour, stepped from JS so the polaroid
+     never becomes a GPU-animated layer (keeps the names and the diary lines crisp) */
+  (function () {
+    const ph = document.querySelector('.cv .cv-ph'), img = ph && ph.querySelector('img'); if (!ph || !img) return;
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;
+    ph.style.opacity = '0'; img.style.filter = 'grayscale(1)';
+    const tween = (delay, dur, ease, fn) => setTimeout(() => {
+      const t0 = performance.now();
+      const step = (t) => { const k = Math.min(1, (t - t0) / dur); fn(ease(k)); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }, delay);
+    const easeOut = (k) => 1 - Math.pow(1 - k, 2), easeInOut = (k) => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+    const run = (lead) => {
+      tween(lead + 1100, 1000, easeOut, (v) => { ph.style.opacity = v >= 1 ? '' : v.toFixed(3); });
+      tween(lead + 2800, 2400, easeInOut, (v) => { img.style.filter = v >= 1 ? '' : 'grayscale(' + (1 - v).toFixed(3) + ')'; });
+    };
+    if (document.getElementById('intro')) document.addEventListener('intro:done', () => run(350), { once: true });
+    else run(0);
+  })();
 
   /* Cover height: fixed per width (in-app browser toolbars shouldn't move it) */
   (function () {
