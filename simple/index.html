@@ -13,9 +13,10 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://noey-white.github.io/wedding/simple/">
 <meta name="theme-color" content="#FFFFFF">
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/Cafe24Shiningstar.woff2" crossorigin>
 <link rel="preload" as="image" href="../assets/heart.webp">
 <style>
-@font-face{font-family:'Shine';src:url(../assets/fonts/Cafe24Shiningstar.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Shine';src:url(../assets/fonts/Cafe24Shiningstar.woff2) format('woff2');font-weight:400;font-display:block}
 @font-face{font-family:'SUIT';src:url(../assets/fonts/SUIT-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'SUIT';src:url(../assets/fonts/SUIT-Medium.woff2) format('woff2');font-weight:500;font-display:swap}
 @font-face{font-family:'SUIT';src:url(../assets/fonts/SUIT-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
@@ -27,7 +28,7 @@ a{color:var(--ink)}
 button{font:inherit;cursor:pointer;color:inherit}
 img{max-width:100%}
 [hidden]{display:none !important}
-.cal3{font-family:'Shine',cursive;font-weight:400}
+.cal3{font-family:'Shine','SUIT',sans-serif;font-weight:400}
 .page{min-height:100vh;display:flex;flex-direction:column;position:relative;background:radial-gradient(ellipse 70% 90% at 50% 45%, #E4E2DD 0%, #EBE9E4 45%, #F3F1ED 100%);background-attachment:fixed}
 .col{width:100%;max-width:430px;margin:0 auto;flex:1 0 auto;display:flex;flex-direction:column;background:var(--paper);position:relative;z-index:1;overflow:hidden;box-shadow:0 0 70px rgba(17,17,17,.07)}
 .deco{display:none}
@@ -36,7 +37,7 @@ img{max-width:100%}
 /* section head */
 .sh{text-align:center}
 .sh .no{font-size:11px;font-weight:500;letter-spacing:.32em;color:var(--mute)}
-.sh h2{margin:10px 0 0;font-family:'Shine',cursive;font-weight:400;font-size:36px;line-height:1.1;letter-spacing:-.01em}
+.sh h2{margin:10px 0 0;font-family:'Shine','SUIT',sans-serif;font-weight:400;font-size:36px;line-height:1.1;letter-spacing:-.01em}
 .sh .ln{width:1px;height:28px;background:var(--pink);margin:16px auto 0}
 .sh.inv .no{color:#9A9A96}.sh.inv h2{color:#fff}.sh.inv .ln{background:var(--pink)}
 
@@ -65,7 +66,7 @@ img{max-width:100%}
 .cv .d12 .ink2{fill:var(--ac);opacity:.55}
 .cv .d12 mask path{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;stroke-dasharray:1 2;stroke-dashoffset:0;animation:cvDraw 1.2s cubic-bezier(.6,0,.3,1) 1.6s backwards}
 .cv .d12 mask path+path{animation-delay:2.55s;animation-duration:.6s}
-.cv .nm{position:absolute;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;justify-content:center;font-family:'Shine',cursive;font-size:22px;line-height:1}
+.cv .nm{position:absolute;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;justify-content:center;font-family:'Shine','SUIT',sans-serif;font-size:22px;line-height:1}
 .cv .wg{position:absolute;font-family:'Hand',cursive;font-size:19px;line-height:1.4;white-space:nowrap;color:transparent;-webkit-text-stroke:0 !important}
 .cv .wr{position:absolute;left:0;top:0;overflow:visible;display:none;pointer-events:none}
 .cv .wg.f1 .w1,.cv .wg.f2 .w2,.cv .wg.f3 .w3{display:block}
@@ -161,10 +162,10 @@ html.intro-on .cv,html.intro-on .cv *{animation-play-state:paused !important}
 
 /* guestbook */
 .note{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;margin-top:10px}
-.note .msg{font-family:'Shine',cursive;font-size:21px;line-height:1.5;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.note .msg{font-family:'Shine','SUIT',sans-serif;font-size:21px;line-height:1.5;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .note .foot{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;padding-top:10px;border-top:1px solid #EDEDEA}
 .note .when{font-size:11px;color:var(--mute)}
-.note .from{font-family:'Shine',cursive;font-size:19px}
+.note .from{font-family:'Shine','SUIT',sans-serif;font-size:19px}
 .gbm{position:fixed;inset:0;z-index:90;background:rgba(17,17,17,.55);display:flex;align-items:center;justify-content:center;padding:24px 16px;overscroll-behavior:contain}
 .gbm-panel{width:100%;max-width:400px;max-height:min(78vh,680px);display:flex;flex-direction:column;background:#fff;border-radius:20px;overflow:hidden}
 .gbm-list{overflow:auto;overscroll-behavior:contain;padding:6px 20px 32px}
@@ -230,10 +231,10 @@ html.intro-on,html.intro-on body{overflow:hidden !important;background:#2B2725}
 #intro .paper .pheart svg,#intro .seal svg,#intro .fh svg{width:100%;height:100%;display:block;overflow:visible}
 #intro .paper .pheart img,#intro .seal img,#intro .fh img{width:100%;height:100%;display:block;-webkit-user-drag:none;user-select:none;pointer-events:none}
 #intro .paper .txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity .5s ease .42s}
-#intro .paper .t1{font-family:'Shine',cursive;font-size:22px;line-height:1.05;letter-spacing:.01em}
+#intro .paper .t1{font-family:'Shine','SUIT',sans-serif;font-size:22px;line-height:1.05;letter-spacing:.01em}
 #intro .paper .t1 em{font-style:normal;color:#E39AA6}
 #intro .paper .ln{width:1px;height:12px;background:#E39AA6;margin:10px 0}
-#intro .paper .t2{font-family:'Shine',cursive;font-size:16px;letter-spacing:.06em}
+#intro .paper .t2{font-family:'Shine','SUIT',sans-serif;font-size:16px;letter-spacing:.06em}
 #intro .paper .t2 span{color:#E39AA6;font-size:12px;margin:0 4px}
 #intro .paper .t3{font-size:7px;letter-spacing:.3em;color:#8A8A86;margin-top:2px}
 #intro .front{z-index:3;pointer-events:none}
@@ -335,7 +336,7 @@ html.intro-on,html.intro-on body{overflow:hidden !important;background:#2B2725}
 
 <div class="page">
 
-  <div class="deco" aria-hidden="true" style="position:fixed;left:5vw;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:'Shine',cursive;font-size:96px;line-height:1;color:rgba(112,102,92,.13);white-space:nowrap">Joohyun &amp; Jiyeon</div>
+  <div class="deco" aria-hidden="true" style="position:fixed;left:5vw;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:'Shine','SUIT',sans-serif;font-size:96px;line-height:1;color:rgba(112,102,92,.13);white-space:nowrap">Joohyun &amp; Jiyeon</div>
   <div class="deco" aria-hidden="true" style="position:fixed;right:5vw;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-size:12px;letter-spacing:.42em;color:rgba(112,102,92,.55);white-space:nowrap">2027. 12. 12 — 노블발렌티 대치</div>
 
   <main class="col">
@@ -368,12 +369,12 @@ html.intro-on,html.intro-on body{overflow:hidden !important;background:#2B2725}
 <!-- 01 INVITATION -->
 <section style="padding:80px 28px 84px">
   <div class="sh rv"><div class="no">01 · INVITATION</div><h2>초대합니다<svg class="h2ico" width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><rect x="1" y="2" width="32" height="22" rx="4" fill="#F3E9DE" stroke="#D8C1A2" stroke-width="1"/><path d="M2.5 4.5 15 14a3.2 3.2 0 0 0 4 0L31.5 4.5" fill="none" stroke="#D8C1A2" stroke-width="1.2" stroke-linejoin="round"/><path d="M2.5 23 13 14.5M31.5 23 21 14.5" fill="none" stroke="#E6D6C4" stroke-width="1"/><path d="M17 17.6c-2.6-1.8-4-3-4-4.6 0-1.1.9-2 2-2 .8 0 1.5.4 2 1.1.5-.7 1.2-1.1 2-1.1 1.1 0 2 .9 2 2 0 1.6-1.4 2.8-4 4.6z" fill="#E2768F"/></svg></h2><div class="ln"></div></div>
-  <p class="rv write" style="margin:40px 0 0;text-align:center;font-family:'Shine',cursive;font-size:25px;line-height:1.55"><span class="wl wl1">때론 <span style="color:#D97F90">오래된 친구</span>처럼,</span><span class="wl wl2">때론 <span style="color:#D97F90">처음 만나는 사람</span>처럼</span><span class="wl wl3">그 많은 당신을 다 <span style="color:#D97F90">사랑</span>하고 싶습니다.</span></p>
+  <p class="rv write" style="margin:40px 0 0;text-align:center;font-family:'Shine','SUIT',sans-serif;font-size:25px;line-height:1.55"><span class="wl wl1">때론 <span style="color:#D97F90">오래된 친구</span>처럼,</span><span class="wl wl2">때론 <span style="color:#D97F90">처음 만나는 사람</span>처럼</span><span class="wl wl3">그 많은 당신을 다 <span style="color:#D97F90">사랑</span>하고 싶습니다.</span></p>
   <div class="rva" style="text-align:center;font-size:12px;color:var(--mute);margin-top:14px">「사랑고백」, 이준호</div>
   <p class="rva" style="margin:44px 0 0;text-align:center;font-size:15px;line-height:2;color:#333">캠퍼스에서 시작된 작은 인연이<br>다섯 번의 봄을 지나 평생의 약속이 되었습니다.<br>기쁜 날, 함께 축하해 주시면 감사하겠습니다.</p>
   <div class="rva" style="margin-top:52px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)">
-    <div style="display:flex;align-items:center;justify-content:center;gap:10px;padding:18px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--sub)"><span>박종갑 · 이은미</span><span style="font-size:12px;color:var(--mute);display:inline-block;min-width:44px">의 아들</span><span style="font-family:'Shine',cursive;font-size:26px;letter-spacing:.12em;color:var(--ink);margin-left:4px">박주현</span></div>
-    <div style="display:flex;align-items:center;justify-content:center;gap:10px;padding:18px 0;font-size:14px;color:var(--sub)"><span>백형주 · 서현서</span><span style="font-size:12px;color:var(--mute);display:inline-block;min-width:44px">의 딸</span><span style="font-family:'Shine',cursive;font-size:26px;letter-spacing:.12em;color:var(--ink);margin-left:4px">백지연</span></div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:10px;padding:18px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--sub)"><span>박종갑 · 이은미</span><span style="font-size:12px;color:var(--mute);display:inline-block;min-width:44px">의 아들</span><span style="font-family:'Shine','SUIT',sans-serif;font-size:26px;letter-spacing:.12em;color:var(--ink);margin-left:4px">박주현</span></div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:10px;padding:18px 0;font-size:14px;color:var(--sub)"><span>백형주 · 서현서</span><span style="font-size:12px;color:var(--mute);display:inline-block;min-width:44px">의 딸</span><span style="font-family:'Shine','SUIT',sans-serif;font-size:26px;letter-spacing:.12em;color:var(--ink);margin-left:4px">백지연</span></div>
   </div>
 </section>
 
@@ -389,7 +390,7 @@ html.intro-on,html.intro-on body{overflow:hidden !important;background:#2B2725}
   <div class="sh inv rv"><div class="no">03 · THE DAY</div><h2>예식 일시</h2><div class="ln"></div></div>
   <div class="rv" style="margin-top:34px;text-align:center">
     <div style="font-size:16px;letter-spacing:.3em;color:#9A9A96;margin-bottom:12px">2027</div>
-    <div style="font-family:'Shine',cursive;font-size:54px;line-height:1">12월 12일</div>
+    <div style="font-family:'Shine','SUIT',sans-serif;font-size:54px;line-height:1">12월 12일</div>
     <div style="font-size:17px;color:#DDDDDA;margin-top:16px;letter-spacing:.02em">일요일 오전 11시</div>
   </div>
   <div class="rv calwrap" style="margin-top:36px;border-top:1px solid #333;border-bottom:1px solid #333;padding:26px 0 10px">
@@ -472,7 +473,7 @@ html.intro-on,html.intro-on body{overflow:hidden !important;background:#2B2725}
       <div id="rsvpErr" role="alert" hidden style="font-size:13px;color:#B42318;text-align:center;margin-top:-8px">성함과 참석 여부를 선택해 주세요</div>
     </form>
     <div id="rsvpDone" hidden style="background:var(--ink);color:#fff;border-radius:20px;padding:32px 22px;margin-top:24px;text-align:center">
-      <div style="font-family:'Shine',cursive;font-size:40px;line-height:1;color:var(--pink)">Thank you</div>
+      <div style="font-family:'Shine','SUIT',sans-serif;font-size:40px;line-height:1;color:var(--pink)">Thank you</div>
       <p id="rsvpSummary" style="font-size:15px;line-height:1.8;margin:16px 0 0;white-space:pre-line;color:#DDDDDA"></p>
       <button type="button" id="rsvpReset" style="margin-top:20px;min-height:44px;padding:0 20px;border:1px solid #555;border-radius:999px;background:transparent;color:#fff;font-size:13px">다시 작성하기</button>
     </div>
@@ -506,7 +507,7 @@ html.intro-on,html.intro-on body{overflow:hidden !important;background:#2B2725}
 <!-- FOOTER -->
 <section style="background:var(--ink);color:#fff;padding:84px 24px 48px;flex:1 0 auto;text-align:center">
   <div class="rv">
-  <div style="font-family:'Shine',cursive;font-size:58px;line-height:1">Thank you<span style="color:var(--pink)">.</span></div>
+  <div style="font-family:'Shine','SUIT',sans-serif;font-size:58px;line-height:1">Thank you<span style="color:var(--pink)">.</span></div>
   <p style="font-size:15px;line-height:1.9;margin:22px 0 0;color:#DDDDDA">함께해 주셔서 감사합니다.<br>예쁘게 잘 살겠습니다.</p>
   <div style="display:flex;gap:6px;margin-top:36px">
     <button type="button" id="shareBtn" style="flex:1;min-height:52px;border:0;border-radius:999px;background:#fff;color:var(--ink);font-size:14px;font-weight:700">카카오톡 공유</button>
@@ -524,7 +525,7 @@ html.intro-on,html.intro-on body{overflow:hidden !important;background:#2B2725}
 <div id="gbModal" class="gbm" role="dialog" aria-modal="true" aria-labelledby="gbmTitle" hidden>
   <div class="gbm-panel">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 20px 14px;border-bottom:1px solid var(--line)">
-      <div><div style="font-size:11px;font-weight:500;letter-spacing:.32em;color:var(--mute)">GUESTBOOK</div><div id="gbmTitle" style="font-family:'Shine',cursive;font-size:26px;margin-top:4px">방명록 전체</div></div>
+      <div><div style="font-size:11px;font-weight:500;letter-spacing:.32em;color:var(--mute)">GUESTBOOK</div><div id="gbmTitle" style="font-family:'Shine','SUIT',sans-serif;font-size:26px;margin-top:4px">방명록 전체</div></div>
       <button type="button" class="icon-btn" id="gbClose" aria-label="닫기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div class="gbm-list" id="gbAll"></div>
@@ -937,8 +938,13 @@ function letterIntro(root) {
   }
   function openAll() {
     at(650, () => li.classList.add('rise'));
-    at(1450, () => li.classList.add('letter'));
-    at(3900, toMain);
+    // open the letter only once the handwriting font is ready (never show a fallback font on the card)
+    const showLetter = () => { li.classList.add('letter'); at(2450, toMain); };
+    at(1450, () => {
+      const f = document.fonts;
+      if (!f || !f.check || f.check("22px 'Shine'")) return showLetter();
+      Promise.race([f.load("22px 'Shine'", '우리 결혼합니다'), new Promise((r) => setTimeout(r, 3000))]).then(showLetter, showLetter);
+    });
   }
   env.addEventListener('click', () => {
     if (taps || !li.classList.contains('in')) return;
